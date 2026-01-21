@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hopeyy ♡</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .password-container {
+                padding: 25px 15px;
+                width: 95%;
+                margin: 10px;
+            }
+
+            .password-container h1 {
+                font-size: 1.5em;
+                margin-bottom: 20px;
+            }
+
+            .password-container input {
+                width: 100%;
+                max-width: 250px;
+                font-size: 0.9em;
+                padding: 10px 15px;
+            }
+
+            .password-container button {
+                font-size: 0.9em;
+                padding: 10px 25px;
+            }
+
+            .main-content {
+                padding: 10px;
+                width: 100%;
+            }
+
+            .eyes-image {
+                max-width: 200px;
+                width: 70%;
+            }
+
+            .since-text {
+                font-size: 0.7em;
+                margin: 5px 0;
+            }
+
+            .time-counter {
+                gap: 8px;
+                flex-wrap: wrap;
+                margin: 10px 0;
+            }
+
+            .time-unit {
+                padding: 10px 6px;
+                min-width: 60px;
+            }
+
+            .time-number {
+                font-size: 1.6em !important;
+            }
+
+            .time-label {
+                font-size: 0.48em !important;
+            }
+
+            .text-container {
+                min-height: 200px;
+                margin: 10px 0;
+            }
+
+            .arabic-text {
+                font-size: 1.9em !important;
+                line-height: 1.8;
+                padding: 0 10px;
+            }
+
+            .love-text {
+                font-size: 1.5em;
+            }
+
+            .error-message {
+                font-size: 0.9em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .password-container h1 {
+                font-size: 1.3em;
+            }
+
+            .since-text {
+                font-size: 1em;
+            }
+
+            .time-number {
+                font-size: 1.5em;
+            }
+
+            .time-label {
+                font-size: 0.7em;
+            }
+
+            .arabic-text {
+                font-size: 0.5em;
+            }
+
+            .love-text {
+                font-size: 1.5em;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            background: linear-gradient(135deg, #ffd1dc 0%, #ffb6c1 50%, #ff69b4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .password-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            animation: slideInScale 1.2s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .password-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        .password-container h1 {
+            color: #ff1493;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            animation: bounceIn 1s ease-out 0.3s backwards;
+            position: relative;
+            z-index: 1;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .password-container input {
+            padding: 15px 25px;
+            font-size: 1.2em;
+            border: 3px solid #ff69b4;
+            border-radius: 15px;
+            width: 300px;
+            margin-bottom: 20px;
+            outline: none;
+            transition: all 0.3s;
+            animation: slideUp 0.8s ease-out 0.6s backwards;
+            position: relative;
+            z-index: 1;
+        }
+
+        .password-container input:focus {
+            border-color: #ff1493;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.3);
+        }
+
+        .password-container button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            animation: slideUp 0.8s ease-out 0.8s backwards;
+            position: relative;
+            z-index: 1;
+        }
+
+        .password-container button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+        }
+
+        .error-message {
+            color: #ff1493;
+            margin-top: 15px;
+            font-size: 1.1em;
+            display: none;
+        }
+
+        .main-content {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 2s ease-in;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .eyes-container {
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: appear 2s ease-in forwards;
+        }
+
+        .eyes-image {
+            max-width: 500px;
+            width: 90%;
+            height: auto;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+        }
+
+        .since-text {
+            color: white;
+            font-size: 2em;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.5);
+            opacity: 0;
+            animation: appear 2s ease-in 1s forwards;
+        }
+
+        .time-counter {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            opacity: 0;
+            animation: appear 2s ease-in 1.5s forwards;
+        }
+
+        .time-unit {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .time-number {
+            color: white;
+            font-size: 3em;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(255, 105, 180, 0.5);
+        }
+
+        .time-label {
+            color: white;
+            font-size: 1.2em;
+            margin-top: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.5);
+        }
+
+        .text-container {
+            position: relative;
+            min-height: 220px;
+            margin: 30px 0;
+        }
+
+        .arabic-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            color: white;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.5);
+            opacity: 0;
+            white-space: pre-line;
+            line-height: 1.6;
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            transform: translateY(20px);
+            font-family: 'Amiri', serif;
+            font-weight: 400;
+        }
+
+        .arabic-text.fade-out {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        .arabic-text.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .love-text {
+            color: white;
+            font-size: 3em;
+            font-weight: bold;
+            margin-top: 20px;
+            text-shadow: 3px 3px 6px rgba(255, 105, 180, 0.5);
+            opacity: 0;
+        }
+
+        .love-text.show {
+            opacity: 1;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 2em;
+            animation: float 8s infinite;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(-50px);
+            }
+
+            60% {
+                transform: scale(1.05) translateY(0);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(-30px);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+
+            70% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hearts" id="hearts"></div>
+
+    <div class="password-container" id="passwordPage">
+        <h1>Enter Password</h1>
+        <input type="password" id="passwordInput" placeholder="Password">
+        <br>
+        <button onclick="checkPassword()">Enter</button>
+        <p class="error-message" id="errorMessage">Wrong password ♡</p>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="eyes-container">
+            <img src="photo.png" alt="Her Eyes" class="eyes-image">
+        </div>
+        <div class="since-text">Since we were together</div>
+        <div class="time-counter">
+            <div class="time-unit">
+                <div class="time-number" id="days">0</div>
+                <div class="time-label">Days</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-number" id="hours">0</div>
+                <div class="time-label">Hours</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-number" id="minutes">0</div>
+                <div class="time-label">Minutes</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-number" id="seconds">0</div>
+                <div class="time-label">Seconds</div>
+            </div>
+        </div>
+        <div class="text-container">
+            <div class="arabic-text" id="arabicText"></div>
+            <div class="love-text" id="loveText"></div>
+        </div>
+    </div>
+
+    <script>
+        const correctPassword = "hopey";
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            const errorMsg = document.getElementById('errorMessage');
+
+            if (input === correctPassword) {
+                document.getElementById('passwordPage').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                startAnimations();
+                createHearts();
+            } else {
+                errorMsg.style.display = 'block';
+                document.getElementById('passwordInput').value = '';
+                setTimeout(() => {
+                    errorMsg.style.display = 'none';
+                }, 2000);
+            }
+        }
+
+        document.getElementById('passwordInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        function calculateTime() {
+            const startDate = new Date('2025-06-02T00:00:00');
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            return { days, hours, minutes, seconds };
+        }
+
+        function updateCounter() {
+            const time = calculateTime();
+            document.getElementById('days').textContent = time.days;
+            document.getElementById('hours').textContent = time.hours;
+            document.getElementById('minutes').textContent = time.minutes;
+            document.getElementById('seconds').textContent = time.seconds;
+        }
+
+        function startAnimations() {
+            updateCounter();
+            setInterval(updateCounter, 1000);
+            typeArabicText();
+        }
+
+        function typeArabicText() {
+            const arabicPhrases = [
+                "الخَمرُ يُسكِرُ من يُعاقِر كأسهُ\nوعيناك خمرٌ بلا كؤوسٍ تُسكِرُ\nعيناكِ سِحرٌ مُترِفٌ كاد يُهلِكني\nفمن عن جمال عيناكِ يَصبِرُ؟",
+                "عيونك نورٌ يملأ قلبي\nفيها الأمان و فيها حُبي\nعيناك بحر و لم أبلغ سواحِله\nبل تهت فيه و ضيعت اتجاهاتي"
+            ];
+            let phraseIndex = 0;
+            let charIndex = 0;
+            const element = document.getElementById('arabicText');
+
+            setTimeout(() => {
+                element.classList.add('fade-in');
+
+                function type() {
+                    if (charIndex < arabicPhrases[phraseIndex].length) {
+                        element.textContent += arabicPhrases[phraseIndex][charIndex];
+                        charIndex++;
+                        setTimeout(type, 105);
+                    } else {
+                        setTimeout(() => {
+                            element.classList.remove('fade-in');
+                            element.classList.add('fade-out');
+
+                            setTimeout(() => {
+                                element.textContent = '';
+                                element.classList.remove('fade-out');
+                                charIndex = 0;
+                                phraseIndex++;
+
+                                if (phraseIndex < arabicPhrases.length) {
+                                    setTimeout(() => {
+                                        element.classList.add('fade-in');
+                                        type();
+                                    }, 200);
+                                } else {
+                                    setTimeout(typeLoveText, 1000);
+                                }
+                            }, 1000);
+                        }, 2000);
+                    }
+                }
+                type();
+            }, 3000);
+        }
+
+        function typeLoveText() {
+            const loveMessage = "بحبك ♡♡";
+            let charIndex = 0;
+            const element = document.getElementById('loveText');
+
+            element.textContent = '';
+            element.classList.remove('fade-out');
+            element.style.opacity = '1';
+            element.style.transform = 'translateY(0)';
+
+            function type() {
+                if (charIndex < loveMessage.length) {
+                    element.textContent += loveMessage[charIndex];
+                    charIndex++;
+                    setTimeout(type, 180);
+                }
+            }
+            type();
+        }
+
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '♡';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                heartsContainer.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }, 300);
+        }
+    </script>
+</body>
+
+</html>
